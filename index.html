@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./stayle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="https://i.pinimg.com/236x/7f/84/d1/7f84d1ddda581ff690ffed1f9c5fd465.jpg">
+    <title>PS Club - Gaming Zone</title>
+</head>
+<body>
+ 
+
+<!-- ===== HEADER ===== -->
+<header id="home" class="ps-header">
+    <div class="header-inner">
+        <div class="ps-logo">
+            <img src="image/logo (1).png" alt="PS Club Logo" class="ps-logo-img">
+            <span>PLAY STATION CLUB</span>
+        </div>
+        <nav class="ps-nav" id="psNav">
+            <ul>
+                <li><a href="#home">ASOSIY</a></li>
+                <li><a href="#rooms">XONALAR</a></li>
+                <li><a href="#pc-games">PC O'YINLAR</a></li>
+                <li><a href="#racing">POYGALAR</a></li>
+                <li><a href="#football">FUTBOL</a></li>
+                <li><a href="#about">BIZ HAQIMIZDA</a></li>
+            </ul>
+        </nav>
+        <div class="menu-burger" id="burgerBtn">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</header>
+ 
+<!-- ===== HERO ===== -->
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-logo-wrap">
+            <img src="./image/logo (1).png" alt="PS Club Logo" class="hero-logo-img">
+        </div>
+        <div class="hero-badge">🎮 G'uzor tumani №1 Gaming Club</div>
+        <h1 class="hero-title">
+            <h4>Xudoyorov Shohjahon</h4>
+            <span class="hero-title-main">PLAY STATION</span>
+            <span class="hero-title-sub">CLUB</span>
+        </h1>
+        <p class="hero-desc">Eng zamonaviy qurilmalar, qulay xonalar va professional muhit bilan o'yin tajribangizni yangi darajaga olib chiqing</p>
+        <div class="hero-btns">
+            <a href="#rooms" class="btn-primary">Xona band qilish</a>
+            <a href="#pc-games" class="btn-secondary">O'yinlarni ko'rish</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><span class="stat-num">PS5</span><span class="stat-label">Konsol</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num">4K</span><span class="stat-label">Sifat</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Ochiq</span></div>
+        </div>
+    </div>
+    <div class="hero-glow"></div>
+</section>
+ 
+<!-- ===== XONALAR ===== -->
+<section id="rooms" class="rooms-section">
+    <div class="section-header">
+        <span class="section-eyebrow">Xizmatlar</span>
+        <h2 class="section-title purple">XONALARNI BAND QILISH</h2>
+        <p class="section-desc">Qulay va zamonaviy xonalarimizdan birini tanlang</p>
+    </div>
+    <div class="rooms-grid">
+        <div class="room-card">
+            <div class="room-img-wrapper">
+                <span class="top-badge">⭐ TOP</span>
+                <img src="https://avatars.mds.yandex.net/get-altay/2068435/2a0000016ea2a23e52c5b6af45e76d8a7506/L_height" alt="Lux Xona" class="room-img">
+                <div class="room-overlay"></div>
+            </div>
+            <div class="room-info">
+                <h3>Lux Xona</h3>
+                <p class="room-features"><i class="fas fa-tv"></i> 4K TV &nbsp; <i class="fas fa-gamepad"></i> PS5 &nbsp; <i class="fas fa-couch"></i> VIP Divan</p>
+                <div class="price">50 000 <span>so'm/soat</span></div>
+                <button class="zakaz-btn" onclick="openModal('Lux Xona', '50 000')">
+                    <i class="fas fa-calendar-check"></i> Zakaz berish
+                </button>
+            </div>
+        </div>
+        <div class="room-card">
+            <div class="room-img-wrapper">
+                <img src="https://avatars.mds.yandex.net/get-altay/13220782/2a00000190ea793ff555f5008db20f12271e/L_height" alt="Oddiy Xona" class="room-img">
+                <div class="room-overlay"></div>
+            </div>
+            <div class="room-info">
+                <h3>Oddiy Xona</h3>
+                <p class="room-features"><i class="fas fa-tv"></i> Full HD TV &nbsp; <i class="fas fa-gamepad"></i> PS4 Pro</p>
+                <div class="price">30 000 <span>so'm/soat</span></div>
+                <button class="zakaz-btn" onclick="openModal('Oddiy Xona', '30 000')">
+                    <i class="fas fa-calendar-check"></i> Zakaz berish
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- ===== MODAL ===== -->
+<div id="bookingModal" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div class="modal-icon"><i class="fas fa-gamepad"></i></div>
+        <h2 id="modalTitle">Xonani band qilish</h2>
+        <p class="modal-price-text">Narxi: <span id="modalPrice">0</span> so'm/soat</p>
+        <form class="booking-form" onsubmit="submitOrder(event)">
+            <div class="input-group">
+                <label><i class="fas fa-user"></i> Ismingiz</label>
+                <input type="text" placeholder="Ismingizni kiriting" required>
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-phone"></i> Telefon raqamingiz</label>
+                <input type="tel" placeholder="+998 (90) 123-45-67" required>
+            </div>
+            <div class="input-group">
+                <label><i class="fas fa-clock"></i> Necha soatga band qilasiz?</label>
+                <input type="number" min="1" max="24" value="1" required>
+            </div>
+            <button type="submit" class="submit-order-btn">
+                <i class="fas fa-check-circle"></i> Tasdiqlash
+            </button>
+        </form>
+    </div>
+</div>
+ 
+<!-- ===== PC O'YINLAR ===== -->
+<section id="pc-games" class="games-section">
+    <div class="section-header">
+        <span class="section-eyebrow">Katalog</span>
+        <h2 class="section-title cyan">ENG SARA PC O'YINLAR</h2>
+    </div>
+    <div class="games-grid">
+        <div class="game-item">
+            <img src="https://i.redd.it/official-cyberpunk-2077-x-silent-hill-2-from-cdpr-v0-zi69mb3y6mtd1.jpg?width=4096&format=pjpg&auto=webp&s=c4a1809ff4f37d8951074579d02e27e5500cf944" alt="Cyberpunk 2077" class="game-img">
+            <div class="game-info">
+                <h3>Cyberpunk 2077</h3>
+                <div class="tags"><span class="tag">RPG</span><span class="tag">Open World</span></div>
+                <p><i class="fas fa-memory"></i> <strong>RAM:</strong> 12 GB</p>
+                <p><i class="fas fa-microchip"></i> <strong>Video:</strong> RTX 2060</p>
+                <a href="https://store.steampowered.com/search/?term=cyberpunk+2077" target="_blank" class="download-btn">Yuklab olish</a>
+            </div>
+        </div>
+        <div class="game-item">
+            <img src="https://i.ytimg.com/vi/2b5RLWmKsnc/hq720.jpg" alt="Red Dead Redemption 2" class="game-img">
+            <div class="game-info">
+                <h3>Red Dead Redemption 2</h3>
+                <div class="tags"><span class="tag">Action</span><span class="tag">Adventure</span></div>
+                <p><i class="fas fa-memory"></i> <strong>RAM:</strong> 8 GB</p>
+                <p><i class="fas fa-microchip"></i> <strong>Video:</strong> GTX 1060</p>
+                <a href="https://store.steampowered.com/search/?term=red+dead+redemption+2" target="_blank" class="download-btn">Yuklab olish</a>
+            </div>
+        </div>
+        <div class="game-item">
+            <img src="https://i.ytimg.com/vi/X6xQKNM1xA8/maxresdefault.jpg" alt="Elden Ring" class="game-img">
+            <div class="game-info">
+                <h3>Elden Ring</h3>
+                <div class="tags"><span class="tag">Souls-like</span><span class="tag">Fantasy</span></div>
+                <p><i class="fas fa-memory"></i> <strong>RAM:</strong> 12 GB</p>
+                <p><i class="fas fa-microchip"></i> <strong>Video:</strong> GTX 1070</p>
+                <a href="https://store.steampowered.com/search/?term=elden+ring" target="_blank" class="download-btn">Yuklab olish</a>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- ===== POYGA O'YINLAR ===== -->
+<section id="racing" class="games-section racing-section">
+    <div class="section-header">
+        <span class="section-eyebrow">Poyga</span>
+        <h2 class="section-title orange">POYGA O'YINLARI</h2>
+    </div>
+    <div class="games-grid">
+        <div class="game-item racing-card">
+            <img src="https://gaming-cdn.com/images/products/8701/orig/forza-horizon-5-pc-xbox-one-xbox-series-x-s-game-microsoft-store-cover.jpg?v=1650523200" alt="Forza Horizon 5" class="game-img">
+            <div class="game-info">
+                <h3>Forza Horizon 5</h3>
+                <div class="tags"><span class="tag tag-race">Racing</span><span class="tag tag-race">Open World</span></div>
+                <p><i class="fas fa-memory"></i> <strong>RAM:</strong> 8 GB</p>
+                <p><i class="fas fa-microchip"></i> <strong>Video:</strong> GTX 1070</p>
+                <a href="https://store.steampowered.com/search/?term=forza+horizon+5" target="_blank" class="download-btn race-btn">Yuklab olish</a>
+            </div>
+        </div>
+        <div class="game-item racing-card">
+            <img src="https://gaming-cdn.com/images/products/14107/orig/f1-23-pc-game-ea-app-cover.jpg?v=1686834000" alt="F1 23" class="game-img">
+            <div class="game-info">
+                <h3>F1 23</h3>
+                <div class="tags"><span class="tag tag-race">Simulator</span><span class="tag tag-race">Sports</span></div>
+                <p><i class="fas fa-memory"></i> <strong>RAM:</strong> 8 GB</p>
+                <p><i class="fas fa-microchip"></i> <strong>Video:</strong> GTX 1050 Ti</p>
+                <a href="https://store.steampowered.com/search/?term=f1+23" target="_blank" class="download-btn race-btn">Yuklab olish</a>
+            </div>
+        </div>
+        <div class="game-item racing-card">
+            <img src="https://asset.watch.impress.co.jp/img/gmw/docs/1525/524/1_l.jpg" alt="The Crew Motorfest" class="game-img">
+            <div class="game-info">
+                <h3>The Crew Motorfest</h3>
+                <div class="tags"><span class="tag tag-race">Racing</span><span class="tag tag-race">Social</span></div>
+                <p><i class="fas fa-memory"></i> <strong>RAM:</strong> 12 GB</p>
+                <p><i class="fas fa-microchip"></i> <strong>Video:</strong> RTX 3060</p>
+                <a href="https://store.steampowered.com/search/?term=the+crew+motorfest" target="_blank" class="download-btn race-btn">Yuklab olish</a>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- ===== FUTBOL ===== -->
+<section id="football" class="games-section football-section">
+    <div class="section-header">
+        <span class="section-eyebrow">Sport</span>
+        <h2 class="section-title green">FUTBOL O'YINLARI</h2>
+    </div>
+    <div class="games-grid">
+        <div class="game-item football-card">
+            <img src="https://gaming-cdn.com/images/products/14398/orig/ea-sports-fc-24-pc-game-ea-app-cover.jpg" alt="FC 24" class="game-img">
+            <div class="game-info">
+                <h3>EA Sports FC 24</h3>
+                <div class="tags"><span class="tag tag-fb">Sports</span><span class="tag tag-fb">Competitive</span></div>
+                <p><i class="fas fa-memory"></i> <strong>RAM:</strong> 12 GB</p>
+                <p><i class="fas fa-microchip"></i> <strong>Video:</strong> GTX 1050 Ti</p>
+                <a href="https://store.steampowered.com/search/?term=ea+sports+fc+24" target="_blank" class="download-btn fb-btn">Yuklab olish</a>
+            </div>
+        </div>
+        <div class="game-item football-card">
+            <img src="https://i.ytimg.com/vi/7edTYTSRcaM/maxresdefault.jpg" alt="eFootball 2024" class="game-img">
+            <div class="game-info">
+                <h3>eFootball 2024</h3>
+                <div class="tags"><span class="tag tag-fb">Free to Play</span><span class="tag tag-fb">Online</span></div>
+                <p><i class="fas fa-memory"></i> <strong>RAM:</strong> 8 GB</p>
+                <p><i class="fas fa-microchip"></i> <strong>Video:</strong> GTX 660</p>
+                <a href="https://store.steampowered.com/search/?term=efootball+2024" target="_blank" class="download-btn fb-btn">Yuklab olish</a>
+            </div>
+        </div>
+        <div class="game-item football-card">
+            <img src="https://gaming-cdn.com/images/products/14398/orig/ea-sports-fc-24-pc-game-ea-app-cover.jpg" alt="FIFA 23" class="game-img">
+            <div class="game-info">
+                <h3>FIFA 23</h3>
+                <div class="tags"><span class="tag tag-fb">Classic</span><span class="tag tag-fb">Ultimate Team</span></div>
+                <p><i class="fas fa-memory"></i> <strong>RAM:</strong> 8 GB</p>
+                <p><i class="fas fa-microchip"></i> <strong>Video:</strong> GTX 1050</p>
+                <a href="https://store.steampowered.com/search/?term=fifa+23" target="_blank" class="download-btn fb-btn">Yuklab olish</a>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- ===== TEXNIK XUSUSIYATLAR ===== -->
+<section class="specs-section">
+    <div class="section-header">
+        <span class="section-eyebrow">Taqqoslash</span>
+        <h2 class="section-title blue">TEXNIK XUSUSIYATLAR</h2>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Xususiyat</th>
+                    <th><i class="fas fa-star"></i> PlayStation 5</th>
+                    <th>PS4 Pro</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Xotira</td>
+                    <td class="highlight">Ultra-Fast SSD</td>
+                    <td>HDD</td>
+                </tr>
+                <tr>
+                    <td>Sifat</td>
+                    <td class="highlight">4K / 120 FPS</td>
+                    <td>4K / 30 FPS</td>
+                </tr>
+                <tr>
+                    <td>Nur effekti</td>
+                    <td class="highlight">Ray Tracing ✓</td>
+                    <td>Mavjud emas</td>
+                </tr>
+                <tr>
+                    <td>Ovoz</td>
+                    <td class="highlight">3D Audio</td>
+                    <td>Stereo</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+ 
+<!-- ===== MENU ===== -->
+<section class="menu-section">
+    <div class="section-header">
+        <span class="section-eyebrow">Taomlar</span>
+        <h2 class="section-title yellow">ICHIMLIKLAR</h2>
+    </div>
+    <div class="menu-cards">
+        <div class="elegant-menu-container">
+            <div class="menu-header">
+                <i class="fas fa-wine-glass-alt"></i>
+                <h3>Ichimliklar Menyusi</h3>
+            </div>
+            <div class="menu-list">
+                <div class="menu-item">
+                    <span class="item-name"><i class="fas fa-circle menu-dot"></i> Coca-Cola (1.5l)</span>
+                    <span class="item-price">15 000 so'm</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name"><i class="fas fa-circle menu-dot"></i> Energetik (Flash)</span>
+                    <span class="item-price">12 000 so'm</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name"><i class="fas fa-circle menu-dot"></i> Suv (Gazsiz)</span>
+                    <span class="item-price">3 000 so'm</span>
+                </div>
+            </div>
+        </div>
+        <div class="menu-gallery">
+            <img src="https://zamin.uz/uploads/posts/2025-02/f250d5996a_95330eb04a00f51352f36c119e192741_original_263442.webp" alt="Ichimliklar">
+            <img src="https://zamin.uz/uploads/posts/2017-12/1512720097_energetik-ichimlik-696x392.jpg" alt="Energetiklar">
+            <img src="https://images.uzum.uz/cupcvqei4n324lral7u0/original.jpg" alt="Suvlar">
+        </div>
+    </div>
+</section>
+ 
+<!-- ===== ABOUT / MANZIL ===== -->
+<section id="about" class="about-section">
+    <div class="section-header">
+        <span class="section-eyebrow">Biz haqimizda</span>
+        <h2 class="section-title yellow">BIZNING MANZIL</h2>
+    </div>
+    <div class="about-grid">
+        <div class="address-card">
+            <div class="address-header">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Manzil</h3>
+            </div>
+            <div class="address-body">
+                <p class="location-text">
+                    Qashqadaryo viloyati, G'uzor tumani,<br>
+                    Tugal qishlog'i,<br>
+                    <strong>Orzu do'koni, Obihayot-14 uy</strong>
+                </p>
+                <div class="address-details">
+                    <div class="detail-item"><i class="fas fa-clock"></i> 24/7 ochiq</div>
+                    <div class="detail-item"><i class="fas fa-wifi"></i> Bepul Wi-Fi</div>
+                    <div class="detail-item"><i class="fas fa-parking"></i> Bepul parking</div>
+                </div>
+            </div>
+            <a href="https://maps.google.com" target="_blank" class="map-btn">
+                <i class="fas fa-directions"></i> Xaritada ko'rish
+            </a>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d527.5156391869916!2d66.23933226330755!3d38.58819629735174!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzjCsDM1JzE3LjgiTiA2NsKwMTQnMjMuMSJF!5e1!3m2!1suz!2s!4v1781175763933!5m2!1suz!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
+ 
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-logo">
+            <img src="/image/logo (1).png" alt="PS Club Logo" class="footer-logo-img">
+            <span>PLAY STATION CLUB</span>
+        </div>
+        <div class="elegant-contact-container">
+            <div class="contact-item">
+                <a href="https://instagram.com" target="_blank" class="instagram-link">
+                    <i class="fab fa-instagram"></i>
+                    <span>_Games club_</span>
+                </a>
+            </div>
+            <div class="contact-item">
+                <a href="https://t.me" target="_blank" class="telegram-link">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>Xudoyorov 011</span>
+                </a>
+            </div>
+            <div class="contact-item">
+                <a href="tel:+998880888000" class="phone-link">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+998 97 291 27 70</span>
+                </a>
+            </div>
+        </div>
+        <p class="footer-copy">© 2024 Play Station Club. Barcha huquqlar himoyalangan.</p>
+    </div>
+</footer>
+ 
+<script>
+    // Burger menu
+    document.getElementById('burgerBtn').addEventListener('click', function() {
+        document.getElementById('psNav').classList.toggle('open');
+    });
+ 
+    // Nav links yopish
+    document.querySelectorAll('.ps-nav a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('psNav').classList.remove('open');
+        });
+    });
+ 
+    // Modal
+    function openModal(roomName, roomPrice) {
+        const modal = document.getElementById('bookingModal');
+        document.getElementById('modalTitle').innerText = roomName + " buyurtmasi";
+        document.getElementById('modalPrice').innerText = roomPrice;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+ 
+    function closeModal() {
+        document.getElementById('bookingModal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+ 
+    window.addEventListener('click', function(e) {
+        const modal = document.getElementById('bookingModal');
+        if (e.target === modal) closeModal();
+    });
+ 
+    function submitOrder(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('.submit-order-btn');
+        btn.innerHTML = '<i class="fas fa-check"></i> Qabul qilindi!';
+        btn.style.background = '#238636';
+        setTimeout(() => {
+            closeModal();
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> Tasdiqlash';
+            btn.style.background = '';
+        }, 2000);
+    }
+ 
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const navLinks = document.querySelectorAll('.ps-nav a');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(s => {
+            if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+        });
+        navLinks.forEach(a => {
+            a.classList.remove('active');
+            if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>
